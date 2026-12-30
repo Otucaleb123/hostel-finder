@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostels Details</title>
-    <link rel="stylesheet" href="Hompage.css">
+    <link rel="stylesheet" href="Homepage.css">
 </head>
 <body>
     <header><h1>Hostel details</h1></header>
@@ -12,8 +12,26 @@
         <h2 id="name"></h2>
         <p id="info"></p>
         <a href="index.html">Back to hostels</a>
+
     
+        <form id="booking">
+    <h2>Request to book</h2>
+    <label for="student">Your name</label>
+    <input id="student" required minlength="2">
+
+    <label for="phone">Phone number</label>
+    <input id="phone" type="tel" required pattern="0[0-9]{9}" placeholder="0241234567">
+
+    <label for="date">Move-in date</label>
+    <input id="date" type="date" required>
+
+    <button>Send request</button>
+    <p id="message" role="status"></p>
+</form>
+
+
     </main>
+
 
     <script src="details.js"></script>
 </body>

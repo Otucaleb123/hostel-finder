@@ -9,3 +9,24 @@ const hostel = hostels[id];
 
 document.querySelector("#name").textContent = hostel ? hostel.name : "Hostel not found";
 document.querySelector("#info").textContent = hostel ? hostel.info : "";
+
+
+const form = document.querySelector("#booking");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault(); // stop the page reloading
+    document.querySelector("#message").textContent =
+        "Form checked. Saving comes next.";
+    form.reset();
+});
+
+
+
+
+
+
+
+
+
+
+
