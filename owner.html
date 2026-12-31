@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>List your hostel</title>
+    <link rel="stylesheet" href="Homepage.css">
+</head>
+<body>
+    <header><h1>List your hostel</h1></header>
+    <main>
+        <form id="listing">
+            <label for="name">Hostel name</label>
+            <input id="name" name="name" required minlength="2" maxlength="80">
+            <label for="area">Area</label>
+            <input id="area" name="area" required minlength="2" maxlength="80">
+            <label for="price">Price per year (GH₵)</label>
+            <input id="price" name="price" type="number" required min="1">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" required pattern="0[0-9]{9}">
+            <button>Submit for review</button>
+            <p id="message" role="status"></p>
+        </form>
+        <a href="index.html">Back to hostels</a>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="owner.js"></script>
+</body>
+</html>

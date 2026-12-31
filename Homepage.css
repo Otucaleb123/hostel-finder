@@ -51,7 +51,44 @@ input {
 
 
 
+input, button {
+    font: inherit;
+    border-radius: 8px;
+}
 
+input {
+    margin-bottom: 14px;
+}
+
+button {
+    background: #12366b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #1d4f99;
+}
+
+a {
+    color: #12366b;
+    font-weight: bold;
+}
+
+form {
+    max-width: 480px;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
 
 
 
