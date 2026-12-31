@@ -11,14 +11,37 @@ document.querySelector("#name").textContent = hostel ? hostel.name : "Hostel not
 document.querySelector("#info").textContent = hostel ? hostel.info : "";
 
 
-const form = document.querySelector("#booking");
 
-form.addEventListener("submit", function (event) {
-    event.preventDefault(); // stop the page reloading
-    document.querySelector("#message").textContent =
-        "Form checked. Saving comes next.";
-    form.reset();
+const db = window.supabase.createClient(
+    "https://lwujycjtkngqfkkwwfng.supabase.co",
+    "sb_publishable_iJx0UQhA4RgI6PHUGcr4Bg_BMrheI23"
+);
+
+const form = document.querySelector("#booking");
+const message = document.querySelector("#message");
+form.hidden = !hostel; // no form if the hostel doesn't exist
+
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const { error } = await db.from("bookings").insert({
+        hostel_id: Number(id),
+        student_name: document.querySelector("#student").value.trim(),
+        phone: document.querySelector("#phone").value,
+        move_in: document.querySelector("#date").value
+    });
+
+    if (error) {
+        console.log(error);
+        message.textContent = "Not sent. Please try again.";
+    } else {
+        message.textContent = "Request sent!";
+        form.reset();
+    }
 });
+
+
+
 
 
 
