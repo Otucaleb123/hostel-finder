@@ -42,7 +42,14 @@ form.addEventListener("submit", async function (event) {
 
 
 
+const photoCount = 3; // Number of photos available for each hostel
 
+for(let i = 1; i <= photoCount; i++) {
+    const img = document.createElement("img");
+    img.src = `images/hostel${id}-${i}.jpg`;
+    img.alt = `${hostel.name} photo ${i}`;
+    document.querySelector("#gallery").append(img);
+}
 
 
 
